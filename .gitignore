@@ -1,0 +1,29 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Báo cáo: thông tin cá nhân trên bìa và tệp khoá tạm của Word
+docs/report-cover.local.json
+docs/~$*.docx
+# draw.io tự sinh bản sao lưu; script báo cáo sinh cache Python
+docs/diagrams/.$*.bkp
+__pycache__/
+
+# API
+apps/api/.env
+apps/api/dist
+apps/api/src/generated
+apps/api/uploads
+
+# Khóa, chứng chỉ và snapshot Redis
+*.pem
+*.key
+*.p12
+*.pfx
+*.rdb
+dump.rdb

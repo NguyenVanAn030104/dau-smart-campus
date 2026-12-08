@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Design tokens lấy từ canvas "DAU Smart Campus – UI Design" */
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  --color-ink: #0e1726;
+  --color-muted: #556070;
+  --color-subtle: #8a94a6;
+  --color-line: #e2e6ec;
+  --color-line-strong: #d5dbe3;
+  --color-canvas: #f3f5f7;
+
+  --color-brand: #1e40af;
+  --color-brand-soft: #e6ecfa;
+  --color-brand-ink: #1e3a8a;
+
+  --color-accent: #c2410c; /* cam – báo sự cố */
+  --color-accent-soft: #fdece4;
+  --color-accent-ink: #9a3412;
+
+  --color-warn-soft: #fef3e2;
+  --color-warn-ink: #92400e;
+
+  --color-success: #047857;
+  --color-success-soft: #dcfce7;
+  --color-success-ink: #14532d;
+
+  --color-danger: #b91c1c;
+  --color-danger-strong: #991b1b;
+  --color-danger-soft: #fde2e2;
+
+  --color-violet: #5b21b6;
+  --color-violet-soft: #ede9fb;
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+}
+
+/* Bề rộng khung ứng dụng mobile (SV/GV/KTV): đúng thiết kế ở điện thoại, giãn ra trên máy tính bảng/desktop */
+:root {
+  --app-w: 430px;
+}
+@media (min-width: 768px) {
+  :root {
+    --app-w: 640px;
+  }
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  touch-action: manipulation;
+}
+
+/* Chặn iOS Safari tự zoom khi bấm vào ô nhập liệu có cỡ chữ < 16 px */
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ảnh giữ chỗ cho hình sự cố */
+.placeholder-photo {
+  background: repeating-linear-gradient(45deg, #dde2e9 0 6px, #e8ecf1 6px 12px);
+}
+.stair-pattern {
+  background: repeating-linear-gradient(0deg, #b6c4de 0 2px, #e3e9f4 2px 4px);
+}
+
+/*
+ * Vùng chạm tối thiểu 44 × 44 px mà không đổi kích thước hiển thị (design-system: vùng chạm ≥ 44 px).
+ * Phần tử phải là khối định vị (relative/absolute). Không dùng khi hai nút đứng sát nhau dưới 8 px.
+ */
+.hit-44::before {
+  content: "";
+  position: absolute;
+  inset-block: min(0px, calc(50% - 22px));
+  inset-inline: min(0px, calc(50% - 22px));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes otp-caret-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  50% {
+    opacity: 0;
+  }
+}
+.otp-caret {
+  animation: otp-caret-blink 1.1s ease-out infinite;
+}
+
+/* In nhãn QR hàng loạt (admin/facilities/print): khổ A4, lề 10 mm */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+}

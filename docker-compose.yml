@@ -1,0 +1,6 @@
+# Môi trường dev cục bộ: chỉ chạy Redis (PostgreSQL và lưu trữ ảnh dùng Supabase).
+#   docker compose up -d
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
